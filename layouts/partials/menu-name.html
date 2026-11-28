@@ -1,0 +1,3 @@
+{{- /* Menu entries in the content are named in English; show them in Chinese. Anything else passes through. */ -}}
+{{- $map := dict "Home" "首页" "Archives" "归档" "Search" "搜索" "Links" "友链" "About" "关于" "Tags" "标签" "Categories" "分类" -}}
+{{- return (index $map . | default .) -}}

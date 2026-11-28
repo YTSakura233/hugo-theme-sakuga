@@ -1,0 +1,19 @@
+{{ define "main" }}
+<header class="panel page-head" data-reveal>
+  <div class="kicker">Search</div>
+  <h1 class="display">{{ partial "menu-name.html" .Title }}</h1>
+  <p>标题、正文和标签都能搜到。</p>
+</header>
+<form class="panel search-box" role="search" onsubmit="return false" data-reveal>
+  {{ partial "icon.html" "search" }}
+  <label class="sr-only" for="q">搜索文章</label>
+  <input id="q" type="search" placeholder="想找点什么？" autocomplete="off" autofocus>
+</form>
+<p class="search-status" aria-live="polite"></p>
+<div class="search-results"></div>
+{{ end }}
+{{ define "scripts" }}
+{{- with .OutputFormats.Get "json" }}
+<script>window.SakugaSearch && SakugaSearch({{ .RelPermalink }});</script>
+{{- end }}
+{{ end }}

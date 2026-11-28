@@ -1,0 +1,8 @@
+{{ define "main" }}
+<section class="panel lost" data-reveal>
+  <div class="big" aria-hidden="true">404</div>
+  <h1 class="display" style="margin: 10px 0 0">这一页飞走了</h1>
+  <p>你要找的页面不存在，或者已经搬家了。</p>
+  <a class="btn primary" href="{{ "/" | relURL }}">{{ partial "icon.html" "home" }}回到首页</a>
+</section>
+{{ end }}

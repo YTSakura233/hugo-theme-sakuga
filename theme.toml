@@ -1,0 +1,11 @@
+name = "Sakuga"
+license = "MIT"
+description = "A blog theme with anime impact-frame motion: ink outlines, hard offset shadows, springy squash & overshoot, and drawn effects with manga sound-effect lettering."
+min_version = "0.146.0"
+
+[author]
+  name = "YTSakura233"
+
+[[original]]
+  name = "sakuga-vfx (effects core, MIT)"
+  repo = "https://github.com/finktheartist/sakuga-vfx"

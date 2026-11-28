@@ -1,0 +1,65 @@
+{{ define "main" }}
+{{- $posts := where site.RegularPages "Section" "in" (site.Params.mainSections | default (slice "post")) }}
+{{- if eq site.Params.SortBy "lastmod" }}{{ $posts = $posts.ByLastmod.Reverse }}{{ end }}
+{{- $pager := .Paginate $posts }}
+
+{{- if eq $pager.PageNumber 1 }}
+<section class="panel hero" data-reveal>
+  <div>
+    <span class="kicker">{{ partial "icon.html" "spark" }} Welcome</span>
+    <h1 class="display">{{ site.Title }}</h1>
+    {{- with site.Params.sidebar.subtitle }}<p class="sub">{{ . }}</p>{{ end }}
+    <div class="links">
+      {{- range site.Menus.social }}
+      <a class="pill" href="{{ .URL }}" target="_blank" rel="noopener">{{ partial "icon.html" (.Params.icon | default "link") }}{{ .Name }}</a>
+      {{- end }}
+      {{- with .OutputFormats.Get "rss" }}<a class="pill" href="{{ .RelPermalink }}">{{ partial "icon.html" "rss" }}RSS</a>{{ end }}
+    </div>
+    <div class="stats">
+      <div><b>{{ len $posts }}</b><span>文章</span></div>
+      <div><b>{{ len site.Taxonomies.categories }}</b><span>分类</span></div>
+      <div><b>{{ len site.Taxonomies.tags }}</b><span>标签</span></div>
+    </div>
+  </div>
+  <div class="hero-art">
+    {{- with site.Params.sidebar.avatar }}{{ with resources.Get . }}
+      {{- $a := .Fill "480x480 webp q90" }}
+      <img class="avatar" src="{{ $a.RelPermalink }}" width="240" height="240" alt="{{ site.Title }}" title="点我试试">
+    {{- end }}{{ end }}
+    {{- with site.Params.sidebar.emoji }}<span class="emoji" aria-hidden="true">{{ . }}</span>{{ end }}
+  </div>
+</section>
+{{- end }}
+
+<div class="sec-head">
+  <h2 class="display">{{ if eq $pager.PageNumber 1 }}最新文章{{ else }}第 {{ $pager.PageNumber }} 页{{ end }}</h2>
+  {{- with site.GetPage "/page/archives" }}<a class="more" href="{{ .RelPermalink }}">全部归档 →</a>{{ end }}
+</div>
+<div class="grid">
+  {{- range $i, $p := $pager.Pages }}
+    {{- partial "post-card.html" (dict "page" $p "featured" (and (eq $i 0) (eq $pager.PageNumber 1)) "i" $i) }}
+  {{- end }}
+</div>
+{{- partial "pagination.html" $pager }}
+
+{{- if eq $pager.PageNumber 1 }}
+<div class="widgets">
+  {{- with site.Taxonomies.categories }}
+  <section class="panel widget" data-reveal>
+    <h3 class="display">{{ partial "icon.html" "category" }}分类</h3>
+    <div class="cloud">
+      {{- range .ByCount }}<a class="pill" href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }} <span class="count">{{ .Count }}</span></a>{{ end }}
+    </div>
+  </section>
+  {{- end }}
+  {{- with site.Taxonomies.tags }}
+  <section class="panel widget" data-reveal>
+    <h3 class="display">{{ partial "icon.html" "tag" }}标签</h3>
+    <div class="cloud">
+      {{- range first 20 .ByCount }}<a class="pill" href="{{ .Page.RelPermalink }}"># {{ .Page.LinkTitle }} <span class="count">{{ .Count }}</span></a>{{ end }}
+    </div>
+  </section>
+  {{- end }}
+</div>
+{{- end }}
+{{ end }}

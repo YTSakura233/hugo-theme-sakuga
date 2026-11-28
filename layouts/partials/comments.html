@@ -1,0 +1,29 @@
+{{- $c := site.Params.comments }}
+{{- if and $c.enabled (ne .Params.comments false) (eq $c.provider "giscus") .IsPage }}
+{{- $g := $c.giscus }}
+<section class="panel comments" data-reveal>
+  <script>
+    (function () {
+      var dark = document.documentElement.dataset.theme === 'dark';
+      var s = document.createElement('script');
+      var cfg = {
+        'data-repo': {{ $g.repo }}, 'data-repo-id': {{ $g.repoID }},
+        'data-category': {{ $g.category }}, 'data-category-id': {{ $g.categoryID }},
+        'data-mapping': {{ $g.mapping | default "pathname" }}, 'data-strict': {{ string ($g.strict | default 0) }},
+        'data-reactions-enabled': {{ string ($g.reactionsEnabled | default 1) }}, 'data-emit-metadata': {{ string ($g.emitMetadata | default 0) }},
+        'data-input-position': {{ $g.inputPosition | default "top" }}, 'data-lang': {{ $g.lang | default "zh-CN" }},
+        'data-loading': {{ $g.loading | default "lazy" }},
+        'data-theme': dark ? {{ $g.darkTheme | default "dark_dimmed" }} : {{ $g.lightTheme | default "light" }}
+      };
+      s.src = 'https://giscus.app/client.js'; s.async = true; s.crossOrigin = 'anonymous';
+      for (var k in cfg) s.setAttribute(k, cfg[k]);
+      document.currentScript.after(s);
+      // remember both themes on the iframe so the theme switch can hand giscus the right one
+      new MutationObserver(function (_, o) {
+        var f = document.querySelector('iframe.giscus-frame');
+        if (f) { f.dataset.light = {{ $g.lightTheme | default "light" }}; f.dataset.dark = {{ $g.darkTheme | default "dark_dimmed" }}; o.disconnect(); }
+      }).observe(document.currentScript.parentNode, { childList: true, subtree: true });
+    })();
+  </script>
+</section>
+{{- end }}

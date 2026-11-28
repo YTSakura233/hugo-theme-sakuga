@@ -1,0 +1,32 @@
+{{- /* A post card. Context: dict "page" <page> "featured" <bool> "i" <int> */ -}}
+{{- $p := .page -}}
+{{- $palette := slice "#8f8df7" "#ff5fa8" "#5ec8c4" "#ffb547" "#7aa7ff" "#b38cff" -}}
+{{- $n := 0 -}}{{- range (split (md5 $p.Title) "") }}{{ if in "0123456789" . }}{{ $n = add $n (int .) }}{{ end }}{{ end -}}
+{{- $color := index $palette (mod $n (len $palette)) -}}
+<article class="panel card{{ if .featured }} featured{{ end }}" data-reveal data-href="{{ $p.RelPermalink }}" style="--tilt: {{ if eq (mod $n 2) 0 }}-1.2deg{{ else }}1.2deg{{ end }}">
+  <div class="cover">
+    {{- with partial "cover.html" $p }}
+      {{- $w := cond $.featured "900x560" "720x405" }}
+      {{- $img := . }}{{ if in (slice "image/jpeg" "image/png" "image/webp") .MediaType.Type }}{{ $img = .Fill (printf "%s webp q80" $w) }}{{ end }}
+      <img src="{{ $img.RelPermalink }}" alt="" loading="lazy" decoding="async">
+    {{- else }}
+      {{- $glyph := substr ($p.Title | plainify) 0 1 }}
+      <div class="panel-art" style="--art-bg: {{ $color }}; --art-rot: {{ mul $n 7 }}deg" aria-hidden="true"><span class="glyph">{{ $glyph }}</span></div>
+    {{- end }}
+  </div>
+  <div class="body">
+    {{- with $p.GetTerms "categories" }}
+    <div class="chips">
+      {{- range . }}{{ partial "cat-chip.html" . }}{{ end }}
+    </div>
+    {{- end }}
+    <h3 class="display"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+    <p>{{ $p.Description | default ($p.Summary | plainify) | truncate 120 }}</p>
+    <div class="meta">
+      <span>{{ partial "icon.html" "calendar" }}<time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "2006-01-02" }}</time></span>
+      {{- if site.Params.article.readingTime | default true }}
+      <span>{{ partial "icon.html" "clock" }}{{ $p.ReadingTime }} 分钟</span>
+      {{- end }}
+    </div>
+  </div>
+</article>

@@ -1,0 +1,23 @@
+{{ define "main" }}
+{{- $posts := where site.RegularPages "Section" "in" (site.Params.mainSections | default (slice "post")) }}
+<header class="panel page-head" data-reveal>
+  <div class="kicker">Archives</div>
+  <h1 class="display">{{ partial "menu-name.html" .Title }}</h1>
+  <p>一共写了 {{ len $posts }} 篇文章，继续加油！</p>
+</header>
+{{- with site.Taxonomies.categories }}
+<div class="cloud" style="margin-top: 24px">
+  {{- range .ByCount }}<a class="pill" data-reveal href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }} <span class="count">{{ .Count }}</span></a>{{ end }}
+</div>
+{{- end }}
+{{- range $posts.GroupByDate "2006" }}
+<section class="year">
+  <h2 class="display" data-reveal>{{ .Key }}<small>{{ len .Pages }} 篇</small></h2>
+  <ol class="timeline">
+    {{- range .Pages }}
+    <li data-reveal><a href="{{ .RelPermalink }}"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01-02" }}</time><b>{{ .Title }}</b></a></li>
+    {{- end }}
+  </ol>
+</section>
+{{- end }}
+{{ end }}

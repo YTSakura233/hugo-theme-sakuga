@@ -1,0 +1,7 @@
+{{- $lang := .Type | default "text" -}}
+<div class="codeblock">
+  <div class="codebar"><i></i><i></i><i></i><span class="lang">{{ $lang }}</span>
+    <button class="pill copy" type="button" aria-label="复制代码">{{ partial "icon.html" "copy" }}<span>复制</span></button>
+  </div>
+  {{- transform.Highlight .Inner $lang .Options }}
+</div>

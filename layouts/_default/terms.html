@@ -1,0 +1,14 @@
+{{ define "main" }}
+{{- $isCat := eq .Data.Plural "categories" }}
+<header class="panel page-head" data-reveal>
+  <div class="kicker">{{ if $isCat }}Categories{{ else }}Tags{{ end }}</div>
+  <h1 class="display">{{ if $isCat }}全部分类{{ else }}全部标签{{ end }}</h1>
+  <p>共 {{ len .Data.Terms }} 个{{ if $isCat }}分类{{ else }}标签{{ end }}</p>
+</header>
+{{- $max := 1 }}{{ range .Data.Terms }}{{ if gt .Count $max }}{{ $max = .Count }}{{ end }}{{ end }}
+<div class="terms">
+  {{- range .Data.Terms.Alphabetical }}
+  <a class="pill" data-reveal href="{{ .Page.RelPermalink }}" style="--w: {{ div (float .Count) $max }}">{{ if not $isCat }}# {{ end }}{{ .Page.LinkTitle }} <span class="count">{{ .Count }}</span></a>
+  {{- end }}
+</div>
+{{ end }}

@@ -1,0 +1,31 @@
+<div class="progress" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="wrap">
+    <div class="bar panel">
+      <a class="brand" href="{{ "/" | relURL }}" aria-label="{{ site.Title }} 首页">
+        {{- with site.Params.sidebar.avatar }}{{ with resources.Get . }}
+          {{- $a := .Fill "96x96 webp q85" }}
+          <img src="{{ $a.RelPermalink }}" width="38" height="38" alt="">
+        {{- end }}{{ end }}
+        <span class="name display">{{ site.Title }}</span>
+      </a>
+      <nav class="nav" id="site-nav" aria-label="主导航">
+        {{- $cur := . }}
+        {{- range site.Menus.main }}
+          {{- $on := or ($cur.IsMenuCurrent "main" .) ($cur.HasMenuCurrent "main" .) (and $cur.IsHome (eq .URL ("/" | relURL))) }}
+          <a href="{{ .URL }}"{{ if $on }} aria-current="page"{{ end }}{{ if .Params.newtab }} target="_blank" rel="noopener"{{ end }}>
+            {{- with .Params.icon }}{{ partial "icon.html" . }}{{ end }}
+            <span>{{ partial "menu-name.html" .Name }}</span>
+          </a>
+        {{- end }}
+      </nav>
+      {{- if site.Params.colorScheme.toggle | default true }}
+      <button class="switch" type="button" role="switch" aria-checked="false" aria-label="深色模式">
+        <span class="knob">{{ partial "icon.html" "sun" }}{{ partial "icon.html" "moon" }}</span>
+      </button>
+      <script>document.currentScript.previousElementSibling.setAttribute('aria-checked', document.documentElement.dataset.theme === 'dark');</script>
+      {{- end }}
+      <button class="nav-toggle" type="button" aria-label="菜单" aria-controls="site-nav" aria-expanded="false">{{ partial "icon.html" "menu" }}</button>
+    </div>
+  </div>
+</header>

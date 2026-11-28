@@ -1,0 +1,10 @@
+{{- $pg := . -}}
+{{- if gt $pg.TotalPages 1 }}
+<nav class="pager" aria-label="分页">
+  {{- with $pg.Prev }}<a class="pill" href="{{ .URL }}" aria-label="上一页">{{ partial "icon.html" "arrow-left" }}</a>{{ end }}
+  {{- range $pg.Pagers }}
+    <a class="pill{{ if eq . $pg }} on{{ end }}" href="{{ .URL }}"{{ if eq . $pg }} aria-current="page"{{ end }}>{{ .PageNumber }}</a>
+  {{- end }}
+  {{- with $pg.Next }}<a class="pill" href="{{ .URL }}" aria-label="下一页">{{ partial "icon.html" "arrow-right" }}</a>{{ end }}
+</nav>
+{{- end }}

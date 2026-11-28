@@ -1,0 +1,8 @@
+{{- /* Returns the page's cover image resource, or nothing.
+       Looks at front matter `image` (a page resource or a site asset), then a bundled file named cover.* */ -}}
+{{- $img := false -}}
+{{- with .Params.image -}}
+  {{- $img = or ($.Resources.GetMatch .) (resources.Get .) -}}
+{{- end -}}
+{{- if not $img -}}{{- $img = .Resources.GetMatch "cover.*" -}}{{- end -}}
+{{- return $img -}}

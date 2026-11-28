@@ -1,0 +1,3 @@
+{{- /* A category chip. Honors a category page's `style: { background, color }` front matter. */ -}}
+{{- $s := .Params.style -}}
+<a class="chip cat" href="{{ .RelPermalink }}"{{ with $s }} style="{{ with .background }}--chip-bg: {{ . }};{{ end }}{{ with .color }} --chip-fg: {{ . }};{{ end }}"{{ end }}>{{ .LinkTitle }}</a>

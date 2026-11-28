@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale | default "zh-CN" }}" data-theme="light">
+<head>
+  {{- partial "head.html" . }}
+</head>
+<body class="{{ block "bodyclass" . }}{{ end }}">
+  {{- partial "header.html" . }}
+  <main id="main">
+    <div class="wrap">
+      {{- block "main" . }}{{ end }}
+    </div>
+  </main>
+  {{- partial "footer.html" . }}
+  <button class="to-top" type="button" aria-label="回到顶部">{{ partial "icon.html" "arrow-up" }}</button>
+  {{- $core := resources.Get "js/vendor/sakuga-core.js" }}
+  {{- $blog := resources.Get "js/sakuga-blog.js" }}
+  {{- $js := slice $core $blog | resources.Concat "js/sakuga.js" }}
+  {{- if hugo.IsProduction }}{{ $js = $js | minify | fingerprint }}{{ end }}
+  <script src="{{ $js.RelPermalink }}"{{ with $js.Data.Integrity }} integrity="{{ . }}"{{ end }}></script>
+  {{- block "scripts" . }}{{ end }}
+</body>
+</html>

@@ -1,0 +1,14 @@
+{{ define "main" }}
+{{- $kind := "" }}
+{{- if eq .Kind "term" }}{{ $kind = cond (eq .Data.Plural "categories") "Category · 分类" "Tag · 标签" }}{{ else }}{{ $kind = "Section" }}{{ end }}
+<header class="panel page-head" data-reveal>
+  <div class="kicker">{{ $kind }}</div>
+  <h1 class="display">{{ if eq .Data.Plural "tags" }}# {{ end }}{{ .Title }}</h1>
+  <p>{{ with .Description }}{{ . }} · {{ end }}共 {{ len .RegularPages }} 篇文章</p>
+</header>
+{{- $pager := .Paginate .RegularPages }}
+<div class="grid" style="margin-top: 30px">
+  {{- range $i, $p := $pager.Pages }}{{ partial "post-card.html" (dict "page" $p "featured" false "i" $i) }}{{ end }}
+</div>
+{{- partial "pagination.html" $pager }}
+{{ end }}

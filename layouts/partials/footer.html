@@ -1,0 +1,16 @@
+<footer class="site-footer">
+  <div class="wrap">
+    {{- with site.Menus.social }}
+    <div class="social">
+      {{- range . }}
+      <a href="{{ .URL }}" target="_blank" rel="noopener" aria-label="{{ .Name }}" title="{{ .Name }}">{{ partial "icon.html" (.Params.icon | default "link") }}</a>
+      {{- end }}
+    </div>
+    {{- end }}
+    {{- $since := site.Params.footer.since }}
+    {{- $now := now.Year }}
+    <p class="line1">© {{ with $since }}{{ if lt . $now }}{{ . }} – {{ end }}{{ end }}{{ $now }} {{ site.Title }}</p>
+    {{- with site.Params.footer.customText }}<p>{{ . | safeHTML }}</p>{{ end }}
+    <p>Theme <a class="u" href="https://github.com/YTSakura233/Hugo_Blog">Sakuga</a> · effects by <a class="u" href="https://github.com/finktheartist/sakuga-vfx" target="_blank" rel="noopener">sakuga-vfx</a> · built with <a class="u" href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a></p>
+  </div>
+</footer>

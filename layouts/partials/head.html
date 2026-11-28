@@ -1,0 +1,53 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{{- $title := cond .IsHome site.Title (printf "%s · %s" .Title site.Title) }}
+{{- $desc := "" }}
+{{- if .IsHome }}{{ $desc = site.Params.sidebar.subtitle | default site.Params.description }}
+{{- else }}{{ $desc = .Description | default (.Summary | plainify | truncate 140) }}{{ end }}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12102a" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="{{ .Permalink }}">
+
+{{- /* set the theme before first paint, so dark mode never flashes */}}
+{{- $scheme := site.Params.colorScheme.default | default "auto" }}
+<script>
+  (function () {
+    var d = document.documentElement, t = null;
+    d.classList.add('js');
+    try { t = localStorage.getItem('sk-theme'); } catch (e) {}
+    if (!t) t = {{ $scheme }};
+    if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    d.dataset.theme = t;
+  })();
+</script>
+
+{{- $css := slice (resources.Get "css/main.css") (resources.Get "css/chroma.css") }}
+{{- with resources.Get "css/custom.css" }}{{ $css = $css | append . }}{{ end }}
+{{- $style := $css | resources.Concat "css/sakuga.css" }}
+{{- if hugo.IsProduction }}{{ $style = $style | minify | fingerprint }}{{ end }}
+<link rel="stylesheet" href="{{ $style.RelPermalink }}"{{ with $style.Data.Integrity }} integrity="{{ . }}"{{ end }}>
+
+{{- with site.Params.favicon }}
+  {{- with resources.Get . }}<link rel="icon" href="{{ .RelPermalink }}">{{ else }}<link rel="icon" href="{{ . | relURL }}">{{ end }}
+{{- end }}
+{{- with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">{{ end }}
+
+{{- /* Open Graph */}}
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+{{- with partial "cover.html" . }}<meta property="og:image" content="{{ .Permalink }}">{{ end }}
+{{- if .IsPage }}<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ end }}
+<meta name="twitter:card" content="{{ site.Params.opengraph.twitter.card | default "summary_large_image" }}">
+{{- with site.Params.opengraph.twitter.site }}<meta name="twitter:site" content="@{{ . }}">{{ end }}
+
+{{- if or .Params.math (and .IsPage site.Params.article.math) }}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+  onload="renderMathInElement(document.querySelector('.prose'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+{{- end }}
