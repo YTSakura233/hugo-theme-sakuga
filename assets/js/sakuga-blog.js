@@ -222,8 +222,18 @@ function reveal() {
     let i = 0;
     entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
       .forEach((e) => { e.target.style.setProperty('--i', i++); e.target.classList.add('in'); io.unobserve(e.target); });
-  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0 });   // any part on screen: a very tall element may never show 8% of itself
   els.forEach((e) => io.observe(e));
+  // a safety net: during a page transition the observer's first report can be lost,
+  // so anything already on screen when the page settles is shown anyway
+  const sweep = () => els.forEach((e) => {
+    if (e.classList.contains('in')) return;
+    const r = e.getBoundingClientRect();
+    if (r.top < innerHeight && r.bottom > 0) { e.classList.add('in'); io.unobserve(e); }
+  });
+  setTimeout(sweep, 700);
+  addEventListener('load', () => setTimeout(sweep, 100), { once: true });
+  addEventListener('pageshow', (e) => { if (e.persisted) sweep(); });
 }
 
 /* ───────── search page ───────── */

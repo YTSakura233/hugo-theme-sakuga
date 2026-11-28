@@ -2,6 +2,7 @@
 <html lang="{{ site.Language.Locale | default "zh-CN" }}" data-theme="light">
 <head>
   {{- partial "head.html" . }}
+  {{- block "head" . }}{{ end }}
 </head>
 <body class="{{ block "bodyclass" . }}{{ end }}">
   {{- partial "header.html" . }}

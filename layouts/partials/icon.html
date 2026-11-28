@@ -26,6 +26,9 @@
 -}}
 {{- with index $p . -}}
 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">{{ . | safeHTML }}</svg>
+{{- else with resources.Get (printf "icons/%s.svg" .) -}}
+{{- /* a site's own icon in assets/icons/<name>.svg */ -}}
+{{ replaceRE `<svg\b` `<svg class="icon"` .Content 1 | safeHTML }}
 {{- else -}}
 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">{{ index $p "link" | safeHTML }}</svg>
 {{- end -}}

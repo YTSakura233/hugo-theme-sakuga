@@ -1,0 +1,7 @@
+{{- $out := slice -}}
+{{- range where site.RegularPages "Section" "in" (site.Params.mainSections | default (slice "post")) -}}
+  {{- $tags := slice -}}{{- range .GetTerms "tags" }}{{ $tags = $tags | append .LinkTitle }}{{ end -}}
+  {{- range .GetTerms "categories" }}{{ $tags = $tags | append .LinkTitle }}{{ end -}}
+  {{- $out = $out | append (dict "title" .Title "permalink" .RelPermalink "date" (.Date.Format "2006-01-02") "tags" $tags "content" (.Plain | replaceRE `\s+` " " | truncate 6000)) -}}
+{{- end -}}
+{{- $out | jsonify -}}
