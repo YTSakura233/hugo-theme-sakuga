@@ -4,6 +4,22 @@
 
 动效核心来自 [sakuga-vfx](https://github.com/finktheartist/sakuga-vfx)（MIT，原样收录在 `assets/js/vendor/`），主题自己的交互逻辑在 `assets/js/sakuga-blog.js`。
 
+## 安装
+
+在你的 Hugo 站点根目录：
+
+```bash
+git submodule add https://github.com/YTSakura233/hugo-theme-sakuga.git themes/sakuga
+```
+
+然后在站点配置里写 `theme = "sakuga"`。需要 Hugo 0.146.0 以上（extended 版非必需）。
+
+更新主题：
+
+```bash
+git submodule update --remote themes/sakuga
+```
+
 ## 动效一览
 
 | 位置 | 效果 |
@@ -27,3 +43,7 @@
 - 分类颜色：在分类的 `_index.md` 里写 `style: { background: "#2a9d8f", color: "#fff" }`。
 - 自定义样式：新建站点根目录下的 `assets/css/custom.css`，会自动追加在主题样式之后。
 - 改配色：覆盖 `assets/css/main.css` 顶部 `:root` 里的变量即可（`--acc` 粉色强调、`--soft` 投影色、`--pri` 主色）。
+
+## 许可
+
+MIT，见 [LICENSE](LICENSE)。`assets/js/vendor/sakuga-core.js` 来自 sakuga-vfx，同为 MIT。
