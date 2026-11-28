@@ -29,9 +29,14 @@
 {{- if hugo.IsProduction }}{{ $style = $style | minify | fingerprint }}{{ end }}
 <link rel="stylesheet" href="{{ $style.RelPermalink }}"{{ with $style.Data.Integrity }} integrity="{{ . }}"{{ end }}>
 
+{{- /* icons: favicon may be an asset path or a static path; .ico is the fallback for old browsers */}}
+{{- with site.Params.faviconIco }}<link rel="icon" href="{{ . | relURL }}" sizes="32x32">{{ end }}
 {{- with site.Params.favicon }}
-  {{- with resources.Get . }}<link rel="icon" href="{{ .RelPermalink }}">{{ else }}<link rel="icon" href="{{ . | relURL }}">{{ end }}
+  {{- $href := . | relURL }}{{ with resources.Get . }}{{ $href = .RelPermalink }}{{ end }}
+  <link rel="icon" href="{{ $href }}"{{ if strings.HasSuffix . ".svg" }} type="image/svg+xml"{{ end }}>
 {{- end }}
+{{- with site.Params.appleTouchIcon }}<link rel="apple-touch-icon" href="{{ . | relURL }}">{{ end }}
+{{- with site.Params.webmanifest }}<link rel="manifest" href="{{ . | relURL }}">{{ end }}
 {{- with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">{{ end }}
 
 {{- /* Open Graph */}}

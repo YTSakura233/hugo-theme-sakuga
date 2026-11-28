@@ -39,6 +39,7 @@ git submodule update --remote themes/sakuga
 
 沿用 `config/_default/params.toml` 中原有的字段：`sidebar.avatar / emoji / subtitle`、`footer.since / customText`、`colorScheme`、`article.readingTime / license / math`、`comments.giscus.*`。
 
+- 网站图标：`favicon`（推荐 SVG）、`faviconIco`（旧浏览器兜底）、`appleTouchIcon`、`webmanifest`，都写相对于 `static/` 的路径，不写的就不输出。
 - 文章封面：front matter 写 `image: cover.jpg`，或直接在文章目录里放一个 `cover.*`。没有封面的文章会自动生成一张漫画速度线风格的封面。
 - 分类颜色：在分类的 `_index.md` 里写 `style: { background: "#2a9d8f", color: "#fff" }`。
 - 自定义样式：新建站点根目录下的 `assets/css/custom.css`，会自动追加在主题样式之后。
